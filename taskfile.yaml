@@ -13,11 +13,17 @@ tasks:
       - brew trust agavra/tap
       - brew tap go-task/tap
       - brew trust go-task/tap
+      - brew tap juxt/allium
+      - brew trust juxt/allium
+      - brew tap omnigent-ai/tap
+      - brew trust omnigent-ai/tap
       - brew tap pulumi/tap
       - brew trust pulumi/tap
+      - brew tap runpod/runpodctl
+      - brew trust runpod/runpodctl
       - brew tap sst/tap
       - brew trust sst/tap
-      - brew bundle
+      - brew bundle install --verbose
   stow:
     deps:
       - stow:codex
