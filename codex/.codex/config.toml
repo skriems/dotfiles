@@ -1,7 +1,7 @@
-model = "gpt-5.6-sol"
+model = "gpt-5.6-terra"
 
 notify = ["/Users/sebastian.kriems/repos/dotfiles/codex/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
-model_reasoning_effort = "low"
+model_reasoning_effort = "medium"
 
 [projects."/Users/skriems/repos/priv/skriems"]
 trust_level = "trusted"
@@ -21,6 +21,9 @@ trust_level = "trusted"
 [projects."/Users/sebastian.kriems/repos/lifestage/code/b2c"]
 trust_level = "trusted"
 
+[projects."/Users/sebastian.kriems/Documents/Codex/2026-11-14/realtime-voice-chat"]
+trust_level = "trusted"
+
 [mcp_servers.context7]
 command = "npx"
 args = ["-y", "@upstash/context7-mcp"]
@@ -34,15 +37,16 @@ startup_timeout_sec = 120
 NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
 NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
 NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
-NODE_REPL_TRUSTED_CODE_PATHS = "/Users/sebastian.kriems/.codex"
+NODE_REPL_TRUSTED_CODE_PATHS = "/Users/sebastian.kriems/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
 CODEX_HOME = "/Users/sebastian.kriems/.codex"
-NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "6d25aa7656feac858f3a3bdaea5bcbab0dbfd426c9de8e6931ce90c399ee8e4f,cf732b4a285497bfd7e75a2ac14879bce9ae644eb4e1babeb17bb6a840dfc9bd"
 BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+BROWSER_USE_TINYSKY_ENABLED = "0"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = "Control the in-app browser in conjunction with the Browser Plugin."
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = "Control desktop apps on macOS through Computer Use."
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.707.72221"
+BROWSER_USE_CODEX_APP_VERSION = "26.818.61809"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/sebastian.kriems/.codex/plugins/cache/openai-bundled/browser/26.818.61809/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex"
 
 [mcp_servers.computer-use]
@@ -51,13 +55,16 @@ args = ["mcp"]
 cwd = "."
 enabled = false
 
+[mcp_servers.browse]
+command = "/Users/sebastian.kriems/.local/bin/browse"
+args = ["mcp"]
+
 [marketplaces.openai-bundled]
-last_updated = "2026-07-14T19:03:55Z"
+last_updated = "2026-08-24T10:35:20Z"
 source_type = "local"
 source = "/Users/sebastian.kriems/repos/dotfiles/codex/.codex/.tmp/bundled-marketplaces/openai-bundled"
 
 [marketplaces.openai-primary-runtime]
-last_updated = "2026-07-14T18:51:03Z"
 source_type = "local"
 source = "/Users/sebastian.kriems/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
 
@@ -85,6 +92,9 @@ enabled = true
 [plugins."slack@openai-curated"]
 enabled = true
 
+[plugins."sites@openai-bundled"]
+enabled = true
+
 [plugins."browser@openai-bundled"]
 enabled = true
 
@@ -95,6 +105,22 @@ js_repl = false
 [desktop]
 conversationDetailMode = "STEPS_COMMANDS"
 ambient-suggestions-enabled = false
+followUpQueueMode = "queue"
+realtimeVoiceScreenContextEnabled = true
+keepRemoteControlAwakeWhilePluggedIn = true
+
+[tui]
+screen_reader_detection_done = true
 
 [tui.model_availability_nux]
 "gpt-5.6-sol" = 4
+gpt-6-astra = 4
+"gpt-6.1-sol" = 4
+
+[hooks.state]
+
+[hooks.state."/Users/sebastian.kriems/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:b42fc173fa02aceda9667e42b5ce3b07b807637936e83c013e62b700a9843e0f"
+
+[hooks.state."/Users/sebastian.kriems/.codex/hooks.json:session_start:1:0"]
+trusted_hash = "sha256:3da181f6a6d78fa2e4446bb51881bea0b4d69562eb909961fa616df84970d643"

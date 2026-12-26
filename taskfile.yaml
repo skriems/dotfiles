@@ -11,6 +11,8 @@ tasks:
       - brew trust anomalyco/tap
       - brew tap agavra/tap
       - brew trust agavra/tap
+      - brew trust docker/tap
+      - brew tap docker/tap
       - brew tap go-task/tap
       - brew trust go-task/tap
       - brew tap juxt/allium
@@ -32,7 +34,9 @@ tasks:
       - stow:git
       - stow:lazyvim
       - stow:mcphub
+      - stow:mise
       - stow:opencode
+      - stow:rex
       - stow:tmux
   stow:codex:
     cmd: stow --target $HOME codex
@@ -46,7 +50,11 @@ tasks:
     cmd: stow --target $HOME lazyvim
   stow:mcphub:
     cmd: stow --target $HOME mcphub
+  stow:mise:
+    cmd: stow --target $HOME mise
   stow:opencode:
     cmd: stow --target $HOME opencode
+  stow:rex:
+    cmd: stow --target $HOME rex
   stow:tmux:
     cmd: stow --target $HOME tmux

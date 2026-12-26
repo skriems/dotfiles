@@ -7,9 +7,10 @@ return {
     keys = {
       { "<leader>am", "<cmd>MCPHub<cr>", desc = "Open MCP Hub" },
     },
-    build = "npm install -g mcp-hub@latest", -- Installs `mcp-hub` node binary globally
     config = function()
-      require("mcphub").setup()
+      require("mcphub").setup({
+        cmd = vim.fn.expand("~/.local/share/mise/shims/mcp-hub"),
+      })
     end,
   },
 }
