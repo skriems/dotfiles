@@ -28,6 +28,7 @@ tasks:
       - brew bundle install --verbose
   stow:
     deps:
+      - stow:browse
       - stow:codex
       - stow:fish
       - stow:ghostty
@@ -39,6 +40,8 @@ tasks:
       - stow:rex
       - stow:tmux
       - stow:tuicr
+  stow:browse:
+    cmd: stow --target $HOME browse
   stow:codex:
     cmd: stow --target $HOME codex
   stow:fish:
